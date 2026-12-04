@@ -1,24 +1,25 @@
-# Sentiment-Analysis
+# Analisis Sentimen Ulasan Mobile Legends (LSTM, BiLSTM, GRU)
 
-🚀 **Sentiment Analysis of Mobile Legends Reviews on Google Play Store 🎮**  
+Klasifikasi sentimen 297.000 ulasan Google Play untuk Mobile Legends: Bang Bang (dataset Kaggle "mobile-legend-playstore-dataset") dengan tiga model deep learning.
 
-In today's data-driven era, understanding user sentiment is crucial for enhancing user experience. I've recently completed a project analyzing thousands of user reviews for Mobile Legends, one of the most popular mobile games. 📊  
+## Data dan label
+- Ulasan dengan bintang 4–5 = positif, 1–3 = negatif. Bintang 3 dimasukkan ke negatif; ini keputusan pemodelan yang memengaruhi hasil.
+- Pembersihan teks (karakter khusus, angka, huruf kecil, stopword), tokenizer 5.000 kata, panjang 200 token.
+- Data uji: 20% (59.400 ulasan).
 
-🔧 **Tools & Technologies Used:**  
-- Programming Language: Python 🐍  
-- NLP Libraries: TensorFlow, Keras, Scikit-learn, nltk  
-- Data Visualization: Matplotlib, Seaborn, WordCloud  
-- Deep Learning Models: LSTM, BiLSTM, and GRU  
+## Hasil (data uji)
+| Model | Akurasi | Macro F1 |
+|---|---|---|
+| LSTM | 0,88 | 0,87 |
+| BiLSTM | 0,88 | 0,87 |
+| GRU | 0,82 | 0,81 |
 
-🔍 **Key Insights:**  
-- BiLSTM delivered the best performance with an accuracy of 88%, a precision of 0.85 (for negative class), and a high recall, along with the lowest classification errors compared to LSTM and GRU.  
-- LSTM achieved comparable performance to BiLSTM but had higher false negative rates.  
-- GRU showed the lowest performance with an accuracy of 82% and the highest classification errors (5,465 false positives and 5,353 false negatives).  
-- BiLSTM stood out by capturing information from both forward and backward directions, making it the best choice for text classification tasks requiring deep contextual understanding.  
+LSTM dan BiLSTM **setara**; BiLSTM tidak lebih baik pada data ini meskipun pelatihannya sekitar 1,6 kali lebih lama per epoch. GRU lebih rendah dan tidak stabil saat dilatih (loss epoch pertama meledak hingga ratusan juta), kemungkinan karena tidak ada gradient clipping.
 
-💡 **Why does this matter?**  
-By analyzing user feedback, developers can gain actionable insights to enhance game features, improve user satisfaction, and increase player engagement.  
+## Keterbatasan dan langkah berikutnya
+- Belum ada baseline sederhana (misalnya TF-IDF + regresi logistik) untuk membuktikan model deep learning memang perlu.
+- Label diturunkan dari bintang, bukan anotasi manual.
+- Hanya 3 epoch per model.
 
-🚀 I'm excited to apply these insights to future NLP projects and continue exploring the power of data science in the gaming industry!  
-
-#DataScience #SentimentAnalysis #MachineLearning #NLP #MobileLegends #DeepLearning 
+## Teknologi
+Python, TensorFlow/Keras, scikit-learn, NLTK, Matplotlib, Seaborn, WordCloud.
